@@ -1,10 +1,9 @@
 package com.example.studentManagement.StudentManagement.controller;
 
+import com.example.studentManagement.StudentManagement.dto.StudentDto;
 import com.example.studentManagement.StudentManagement.entity.Student;
 import com.example.studentManagement.StudentManagement.service.StudentService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -18,8 +17,13 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @GetMapping("/getAllRecords")
+    @GetMapping("/")
     public List<Student> getAllRecords(){
         return studentService.getAllRecords();
+    }
+
+    @PostMapping("/")
+    public Student addRecord(@RequestBody StudentDto studentDto){
+        return studentService.addRecord(studentDto);
     }
 }

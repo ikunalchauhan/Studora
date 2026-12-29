@@ -2,6 +2,7 @@ package com.example.studentManagement.StudentManagement.entity;
 
 import com.example.studentManagement.StudentManagement.utility.Gender;
 import com.example.studentManagement.StudentManagement.utility.StudentStatus;
+import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
@@ -9,6 +10,7 @@ import java.time.LocalDate;
 
 @Document("Student")
 public class Student {
+    @Id
     private String id;
     private String firstname;
     private String lastname;
