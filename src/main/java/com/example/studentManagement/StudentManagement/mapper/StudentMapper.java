@@ -16,7 +16,7 @@ public final class StudentMapper {
             return null;
         }
 
-        return new StudentDto(
+        StudentDto studentDto = new StudentDto(
                 student.getFirstname(),
                 student.getLastname(),
                 student.getEmail(),
@@ -27,6 +27,10 @@ public final class StudentMapper {
                 student.getCreatedAt(),
                 student.getUpdatedAt()
         );
+
+        studentDto.setId(student.getId());
+
+        return studentDto;
     }
 
     // Convert StudentDto to Student Entity

@@ -53,4 +53,25 @@ public class StudentService {
         logger.info("Record SAVED - {}", StudentMapper.toDto(savedRecord));
         return savedRecord;
     }
+
+    public List<StudentDto> addAllRecords(List<StudentDto> studentDtos){
+        if(studentDtos.isEmpty())
+            throw new ResourceNotFoundException("Record NOT FOUND");
+
+        List<Student> students = studentDtos.stream()
+                .map(StudentMapper::toEntity)
+                .peek(student -> {
+                    student.setCreatedAt(Instant.now());
+                    student.setUpdatedAt(Instant.now());
+                })
+                .toList();
+
+        List<Student> savedStudents = studentRepo.saveAll(students);
+
+        logger.info("Total - {}, records SAVED SUCESSFULLY", savedStudents.size());
+
+        return savedStudents.stream()
+                .map(StudentMapper::toDto)
+                .toList();
+    }
 }

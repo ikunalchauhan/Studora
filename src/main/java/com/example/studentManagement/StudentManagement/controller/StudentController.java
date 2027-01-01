@@ -23,6 +23,11 @@ public class StudentController {
         return ResponseEntity.ok(studentService.getAllRecords());
     }
 
+    @PostMapping("/records")
+    public ResponseEntity<List<StudentDto>> addAllRecords(@RequestBody List<StudentDto> studentDtos){
+        return ResponseEntity.ok(studentService.addAllRecords(studentDtos));
+    }
+
     @PostMapping("/")
     public ResponseEntity<Student> addRecord(@RequestBody StudentDto studentDto){
         return ResponseEntity.ok(studentService.addRecord(studentDto));
